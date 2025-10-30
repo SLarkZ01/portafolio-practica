@@ -1,0 +1,227 @@
+﻿Guía Completa: Creación de una Página Personal con ReactJS + Vite + CSS
+Esta guía paso a paso te enseñará a crear una aplicación web básica utilizando ReactJS con Vite y CSS tradicional (sin Tailwind). El objetivo es construir un pequeño sitio personal con dos páginas:
+
+1. Una página de INICIO con información sobre ti.
+2. Una página de PROYECTOS donde se mostrarán algunos ejemplos o trabajos personales.
+Cada paso incluye explicaciones detalladas y comandos que debes ejecutar. Ideal para estudiantes principiantes que desean entender cómo funcionan React y Vite.
+Paso 1 — Preparar el entorno de desarrollo
+Antes de comenzar, asegúrate de tener instalados los siguientes elementos:
+• Node.js LTS (versión 18 o superior). Puedes descargarlo desde https://nodejs.org/
+• Visual Studio Code (VS Code) como editor de texto.
+• Git Bash o PowerShell como terminal recomendada.
+Verifica que Node y npm estén correctamente instalados ejecutando en tu terminal:
+node -v
+npm -v
+________________
+Paso 2 — Crear el proyecto con Vite
+Ejecuta los siguientes comandos en la terminal:
+npm create vite@latest mi-portafolio -- --template react
+cd mi-portafolio
+npm install
+Esto crea un nuevo proyecto llamado 'mi-portafolio' con la plantilla React oficial de Vite.
+Dentro de la carpeta creada verás una estructura inicial similar a:
+mi-portafolio/
+├─ index.html
+├─ package.json
+└─ src/
+  ├─ App.jsx
+  ├─ main.jsx
+  └─ assets/
+Paso 3 — Instalar React Router DOM
+Para manejar múltiples páginas dentro de la aplicación, instalaremos React Router DOM:
+npm install react-router-dom
+Paso 4 — Crear la estructura de carpetas
+Crea la siguiente estructura dentro de la carpeta src/:
+src/
+├─ components/
+│  ├─ Header.jsx
+│  ├─ Footer.jsx
+│  └─ CardProyecto.jsx
+├─ pages/
+│  ├─ Home.jsx
+│  └─ Proyectos.jsx
+├─ styles/
+│  ├─ global.css
+│  └─ home.css
+├─ App.jsx
+└─ main.jsx
+________________
+Paso 5 — Crear estilos globales
+Crea el archivo src/styles/global.css con el siguiente contenido:
+body {
+ font-family: Arial, sans-serif;
+ margin: 0;
+ background-color: #fafafa;
+ color: #333;
+}
+header, footer {
+ background-color: #222;
+ color: #fff;
+ padding: 10px 20px;
+}
+a {
+ color: #007bff;
+ text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+.container {
+ width: 90%;
+ max-width: 1000px;
+ margin: 0 auto;
+}
+________________
+Paso 6 — Crear los componentes base
+Ahora crearemos los componentes Header, Footer y CardProyecto que se reutilizarán en las páginas.
+1 src/components/Header.jsx
+import { Link } from "react-router-dom";
+
+export default function Header() {
+ return (
+   <header>
+     <div className="container" style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+       <h1>Mi Portafolio</h1>
+       <nav style={{display:'flex', gap:'10px'}}>
+         <Link to="/">Inicio</Link>
+         <Link to="/proyectos">Proyectos</Link>
+       </nav>
+     </div>
+   </header>
+ );
+}
+2 src/components/Footer.jsx
+export default function Footer() {
+ return (
+   <footer>
+     <div className="container">
+       <p>© 2025 Mi Portafolio - Todos los derechos reservados.</p>
+     </div>
+   </footer>
+ );
+}
+3 src/components/CardProyecto.jsx
+export default function CardProyecto({ titulo, descripcion, enlace }) {
+ return (
+   <div className="card">
+     <h3>{titulo}</h3>
+     <p>{descripcion}</p>
+     <a href={enlace} target="_blank" rel="noreferrer">
+       Ver más
+     </a>
+   </div>
+ );
+}
+Paso 7 — Crear las páginas principales
+Crea dos páginas: Home.jsx y Proyectos.jsx.
+1 src/pages/Home.jsx
+import "../styles/home.css";
+
+export default function Home() {
+ return (
+   <main className="container" style={{ marginTop: "30px" }}>
+     <section>
+       <h2>¡Hola! Soy <span style={{ color: "#007bff" }}>Tu Nombre</span></h2>
+       <p>
+         Desarrollador web con pasión por el frontend y el diseño limpio.
+         Me encanta crear interfaces simples, rápidas y funcionales.
+       </p>
+       <img
+         src="https://via.placeholder.com/150"
+         alt="Foto personal"
+         style={{ borderRadius: "50%", marginTop: "20px" }}
+       />
+       <p style={{ marginTop: "20px" }}>
+         Encuéntrame en:
+         <br />
+         <a href="#">LinkedIn</a> | <a href="#">GitHub</a> | <a href="#">Twitter</a>
+       </p>
+     </section>
+   </main>
+ );
+}
+________________
+
+
+2 src/pages/Proyectos.jsx
+import "../styles/home.css";
+import CardProyecto from "../components/CardProyecto";
+
+export default function Proyectos() {
+ const proyectos = [
+   { titulo: "Sitio Personal", descripcion: "Mi primera web hecha con React.", enlace: "#" },
+   { titulo: "Gestor de Tareas", descripcion: "App de tareas con localStorage.", enlace: "#" },
+   { titulo: "API de Tareas", descripcion: "Servicio REST para tareas.", enlace: "#" },
+ ];
+
+ return (
+   <main className="container" style={{ marginTop: "30px" }}>
+     <h2>Mis Proyectos</h2>
+     <div className="grid">
+       {proyectos.map((p, idx) => (<CardProyecto key={idx} {...p} />))}
+     </div>
+   </main>
+ );
+}
+________________
+Paso 8 — Configurar las rutas y la app principal
+Modifica el archivo src/App.jsx para incluir las rutas:
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Home from "./pages/Home";
+import Proyectos from "./pages/Proyectos";
+import "./styles/global.css";
+
+export default function App() {
+ return (
+   <BrowserRouter>
+     <Header />
+     <Routes>
+       <Route path="/" element={<Home />} />
+       <Route path="/proyectos" element={<Proyectos />} />
+     </Routes>
+     <Footer />
+   </BrowserRouter>
+ );
+}
+Y asegúrate de que src/main.jsx cargue correctamente la aplicación:
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+ <React.StrictMode>
+   <App />
+ </React.StrictMode>,
+)
+________________
+Paso 9 — Ejecutar el proyecto
+Para iniciar el servidor de desarrollo, ejecuta:
+npm run dev
+Luego abre la URL que aparece en la terminal (normalmente http://localhost:5173).
+Allí verás tu página de Inicio y podrás navegar hacia la página de Proyectos.
+Paso 10 — Personaliza tu portafolio
+Modifica los textos, enlaces y colores a tu gusto.
+Puedes agregar nuevas secciones, imágenes o incluso una página de contacto.
+Estructura final del proyecto
+mi-portafolio/
+├─ index.html
+├─ package.json
+├─ vite.config.js
+└─ src/
+  ├─ components/
+  │  ├─ Header.jsx
+  │  ├─ Footer.jsx
+  │  └─ CardProyecto.jsx
+  ├─ pages/
+  │  ├─ Home.jsx
+  │  └─ Proyectos.jsx
+  ├─ styles/
+  │  ├─ global.css
+  │  └─ home.css
+  ├─ App.jsx
+  └─ main.jsx
+Consejos finales
+Usa VS Code con las extensiones:
+- Prettier (para formatear tu código automáticamente).
+- ES7+ React Snippets (para crear componentes más rápido).
+ Guarda tu proyecto en GitHub y publícalo con Vercel o Netlify.
